@@ -1,0 +1,13 @@
+services:
+  messenger:
+    build: .
+    container_name: python-messenger
+
+    restart: unless-stopped
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      PORT: 5000
+      CHAT_PASSWORD: ${CHAT_PASSWORD}
